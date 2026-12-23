@@ -1,0 +1,41 @@
+name: Test plugin
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "*.zsh"
+      - "tests/**"
+      - ".github/workflows/test.yml"
+  pull_request:
+    paths:
+      - "*.zsh"
+      - "tests/**"
+      - ".github/workflows/test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Zsh and cowsay
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zsh cowsay
+      - name: Run plugin tests
+        run: zsh -f tests/plugin.zsh
+      - name: Smoke test with cowsay
+        if: runner.os == 'Linux'
+        shell: zsh -ef {0}
+        run: |
+          path+=(/usr/games)
+          source ./init.zsh
+          joke
+          dadjoke
