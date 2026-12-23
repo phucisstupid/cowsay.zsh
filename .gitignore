@@ -35,3 +35,6 @@ Temporary Items
 
 # End of https://www.toptal.com/developers/gitignore/api/macos
 
+# Zsh files compiled by plugin managers
+*.zwc
+*.zwc.old
